@@ -245,47 +245,92 @@ body.interna { padding-top: var(--alto-cabecera); }
   .presentacion-grilla { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 80px; align-items: end; }
 }
 
-/* Experiencias: foto grande y el detalle a un clic */
+/* Experiencias: tres tarjetas iguales, una al lado de la otra */
 .experiencias { padding: 40px 0 var(--aire); }
-.experiencias > .contenedor > h2 { margin-bottom: 36px; }
-.experiencia { display: grid; gap: 24px; margin-bottom: 64px; }
-.experiencia:last-child { margin-bottom: 0; }
-.experiencia-media { aspect-ratio: 4 / 5; overflow: hidden; background: var(--fondo-suave); }
-.experiencia-media img { width: 100%; height: 100%; object-fit: cover; }
-.experiencia-cuerpo { display: grid; gap: 14px; align-content: start; justify-items: start; }
-.experiencia h3 { font-size: clamp(1.8rem, 6.6vw, 2.6rem); }
-.experiencia-precio { color: var(--texto-suave); }
-.experiencia-precio strong { font: 400 1.9rem/1.2 var(--titulo); color: var(--texto); margin-right: 8px; }
-.experiencia-precio span + span::before { content: "· "; }
-.experiencia-horario { color: var(--texto-suave); }
-.experiencia details { width: 100%; background: var(--fondo-suave); }
-.experiencia summary,
+.experiencias > .contenedor > h2 { margin-bottom: 32px; }
+.exp-grilla { display: grid; gap: 20px; }
+.exp-tarjeta { display: flex; flex-direction: column; background: var(--fondo-suave); }
+.exp-tarjeta-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--fondo-suave); }
+.exp-tarjeta-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.exp-tarjeta-cuerpo { display: flex; flex-direction: column; align-items: flex-start; flex: 1; gap: 10px; padding: 24px 22px 26px; }
+.exp-tarjeta h3 { font-size: clamp(1.7rem, 5.6vw, 2.1rem); }
+.exp-tarjeta-dato { color: var(--texto-suave); margin-bottom: 14px; }
+.exp-tarjeta .boton { margin-top: auto; }
+@media (min-width: 768px) {
+  .experiencias { padding-top: 64px; }
+  .experiencias > .contenedor > h2 { margin-bottom: 48px; }
+  .exp-grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .exp-tarjeta-media { aspect-ratio: 4 / 5; }
+  .exp-tarjeta h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+}
+@media (min-width: 1100px) {
+  .exp-tarjeta-cuerpo { padding: 28px 28px 32px; gap: 12px; }
+}
+
+/* Preguntas frecuentes: el resumen es la fila que se despliega */
 .pregunta summary {
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
   min-height: 52px; padding: 10px 20px; cursor: pointer; list-style: none; font-weight: 500;
 }
-.experiencia summary::-webkit-details-marker,
 .pregunta summary::-webkit-details-marker { display: none; }
-.experiencia summary::after,
 .pregunta summary::after { content: "+"; flex: none; font-size: 1.5rem; line-height: 1; }
-.experiencia details[open] summary::after,
 .pregunta[open] summary::after { content: "\2212"; }
-.experiencia-incluye ul { display: grid; gap: 2px; padding: 0 20px 0 40px; list-style: disc; }
-.experiencia-notas { padding: 12px 20px 20px; display: grid; gap: 8px; color: var(--texto-suave); }
-.experiencia .boton { margin-top: 6px; }
-@media (min-width: 900px) {
-  .experiencias { padding-top: 64px; }
-  .experiencias > .contenedor > h2 { margin-bottom: 72px; }
-  .experiencia { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 88px; align-items: center; margin-bottom: 112px; }
-  .experiencia-media { aspect-ratio: 5 / 6; }
-  .experiencia:nth-of-type(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .experiencia:nth-of-type(even) .experiencia-media { order: 2; }
-  .experiencia-cuerpo { gap: 18px; }
+
+/* Ventana «Qué incluye»: la foto arriba, el título como una pestaña que sube desde el fondo,
+   y el botón de reservar siempre a la vista */
+.ficha {
+  width: min(920px, calc(100vw - 48px)); max-width: none;
+  max-height: calc(100dvh - 48px);
+  margin: auto; padding: 0; border: 0; border-radius: 0;
+  background: var(--fondo); color: var(--texto); overflow: hidden;
+}
+.ficha[open] { display: flex; flex-direction: column; animation: ficha-entra .34s cubic-bezier(.2, .7, .2, 1); }
+.ficha::backdrop { background: rgba(21, 27, 25, .82); }
+.ficha[open]::backdrop { animation: ficha-velo .3s ease; }
+.ficha:focus { outline: none; }
+@keyframes ficha-entra { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes ficha-velo { from { opacity: 0; } to { opacity: 1; } }
+.ficha-cerrar {
+  position: absolute; top: 0; right: 0; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; border: 0; border-radius: 0;
+  background: var(--tinta); color: var(--blanco); cursor: pointer;
+}
+.ficha-cerrar:hover { background: var(--verde-profundo); }
+.ficha-desplazar { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ficha-media { height: clamp(210px, 38dvh, 400px); background: var(--fondo-suave); }
+.ficha-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ficha-titulo {
+  position: relative; width: fit-content; max-width: calc(100% - 20px);
+  margin-top: -46px; padding: 22px 32px 4px 28px; background: var(--fondo);
+  font-size: clamp(1.9rem, 5.4vw, 3rem);
+}
+.ficha-cuerpo { display: grid; gap: 28px; padding: 12px 28px 32px; }
+.ficha-cuerpo h4 { font: 400 1.35rem/1.2 var(--titulo); margin-bottom: 12px; }
+.ficha-cuerpo ul { display: grid; gap: 6px; font-size: 1.0625rem; line-height: 1.45; }
+.ficha-notas { display: grid; gap: 8px; margin-top: 18px; color: var(--texto-suave); }
+.ficha-notas:empty { display: none; }
+.ficha-pie { flex: none; display: flex; padding: 16px 28px; background: var(--fondo-suave); }
+@media (min-width: 720px) {
+  .ficha-cuerpo { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 56px; }
+}
+@media (max-width: 639px) {
+  .ficha { width: 100vw; max-height: 94dvh; margin: auto 0 0; }
+  .ficha[open] { animation-name: ficha-sube; }
+  .ficha-media { height: clamp(170px, 27dvh, 240px); }
+  .ficha-titulo { margin-top: -38px; padding: 18px 22px 2px 20px; font-size: clamp(1.7rem, 7vw, 2.2rem); }
+  .ficha-cuerpo { gap: 22px; padding: 8px 20px 24px; }
+  .ficha-pie { padding: 14px 20px; }
+  .ficha-pie .boton { flex: 1; }
+}
+@keyframes ficha-sube { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ficha[open], .ficha[open]::backdrop { animation: none; }
 }
 
 /* Tablet en una columna: las fotos verticales se recortan en horizontal para no ocupar tres pantallas */
 @media (min-width: 600px) and (max-width: 899px) {
-  .experiencia-media, .sabores-media { aspect-ratio: 4 / 3; }
+  .sabores-media { aspect-ratio: 4 / 3; }
 }
 
 /* 5. SABORES */

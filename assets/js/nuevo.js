@@ -121,68 +121,133 @@
     if (ancha.addEventListener) { ancha.addEventListener("change", alCambiarAncho); }
   }
 
-  /* ---------- Experiencias: una foto grande por experiencia ---------- */
+  /* ---------- Experiencias: tres tarjetas iguales y una ventana con el detalle ---------- */
   /* La mejor foto para cada una: sofás frente al mar de día (pasadía), una mesa
      con flores frente al mar al atardecer (cena del pasanoche) y las margaritas
-     en la barra de noche (All You Can Drink). */
+     en la barra de noche (All You Can Drink). La tarjeta no lleva precio: cuenta
+     qué es y cuándo se puede ir; lo demás está en la ventana «Qué incluye». */
   var FOTOS = {
     pasadia: {
       src: "assets/fotos/foto-sofas-dia-640.webp",
       set: "assets/fotos/foto-sofas-dia-640.webp 640w, assets/fotos/foto-sofas-dia-1200.webp 1200w",
-      ancho: 1200, alto: 1600, foco: "50% 45%",
-      alt: { es: "Sofás y sombrillas frente al mar, de día", en: "Sofas and umbrellas by the sea, by day" }
+      ancho: 1200, alto: 1600, foco: "50% 45%", focoVentana: "50% 50%",
+      alt: { es: "Sofás y sombrillas frente al mar, de día", en: "Sofas and umbrellas by the sea, by day" },
+      cuando: { es: "Todos los días, de día.", en: "Every day, during the day." }
     },
     pasanoche: {
       src: "assets/fotos/foto-4380-640.webp",
       set: "assets/fotos/foto-4380-640.webp 640w, assets/fotos/foto-4380-1280.webp 1280w",
-      ancho: 1280, alto: 2276, foco: "50% 58%",
-      alt: { es: "Mesa con un arreglo de flores frente al mar, al atardecer", en: "Table with a flower arrangement by the sea, at sunset" }
+      ancho: 1280, alto: 2276, foco: "50% 58%", focoVentana: "50% 62%",
+      alt: { es: "Mesa con un arreglo de flores frente al mar, al atardecer", en: "Table with a flower arrangement by the sea, at sunset" },
+      cuando: { es: "Viernes, sábado, domingos y festivos, de noche.", en: "Friday, Saturday, Sundays and holidays, at night." }
     },
     aycd: {
       src: "assets/carta/carta-margaritas-noche-640.webp",
       set: "assets/carta/carta-margaritas-noche-640.webp 640w, assets/carta/carta-margaritas-noche-1280.webp 1072w",
-      ancho: 1072, alto: 1383, foco: "50% 88%",
-      alt: { es: "Margaritas en la barra, de noche", en: "Margaritas at the bar, at night" }
+      ancho: 1072, alto: 1383, foco: "50% 88%", focoVentana: "50% 85%",
+      alt: { es: "Margaritas en la barra, de noche", en: "Margaritas at the bar, at night" },
+      cuando: { es: "Viernes, sábado, domingos y festivos, de noche.", en: "Friday, Saturday, Sundays and holidays, at night." }
     }
   };
 
   var cont = doc.querySelector("[data-experiencias]");
   if (cont) {
-    var pintarExperiencias = function () {
+    var ficha = null, fichaActual = null;
+
+    var pintarTarjetas = function () {
       var E = ms("exp");
+      cont.className = "exp-grilla";
       cont.innerHTML = N.experiencias.map(function (e) {
         var f = FOTOS[e.id];
-        var abierto = cont.querySelector("[data-exp='" + e.id + "'][open]") !== null;
-        var notas = [];
-        if (e.nota) { notas.push(t(e.nota)); }
-        if (e.noIncluye) { notas.push(t(e.noIncluye)); }
-        if (e.condiciones) { notas.push(E.condiciones + ": " + t(e.condiciones)); }
-        return "<article class='experiencia' aria-labelledby='exp-" + e.id + "'>" +
-          "<div class='experiencia-media'><img src='" + f.src + "' srcset='" + f.set + "' sizes='(min-width: 900px) 56vw, 100vw'" +
+        return "<article class='exp-tarjeta' aria-labelledby='exp-" + e.id + "'>" +
+          "<div class='exp-tarjeta-media'><img src='" + f.src + "' srcset='" + f.set + "' sizes='(min-width: 768px) 33vw, 100vw'" +
             " style='object-position:" + f.foco + "' width='" + f.ancho + "' height='" + f.alto + "'" +
             " alt='" + esc(t(f.alt)) + "' loading='lazy' decoding='async'></div>" +
-          "<div class='experiencia-cuerpo'>" +
+          "<div class='exp-tarjeta-cuerpo'>" +
             "<h3 id='exp-" + e.id + "'>" + esc(t(e.nombre)) + "</h3>" +
-            "<p class='experiencia-precio'><strong>" + dinero(e.precioCOP) + "</strong><span>COP</span> <span>" + e.precioUSD + " USD</span></p>" +
             "<p>" + esc(t(e.resumen)) + "</p>" +
-            "<p class='experiencia-horario'>" + esc(t(e.horario)) + "</p>" +
-            "<details data-exp='" + e.id + "'" + (abierto ? " open" : "") + "><summary>" + esc(E.incluye) + "</summary>" +
-              "<div class='experiencia-incluye'><ul>" +
-                e.incluye.map(function (i) { return "<li>" + esc(t(i)) + "</li>"; }).join("") + "</ul>" +
-                (notas.length ? "<div class='experiencia-notas'>" + notas.map(function (n) { return "<p>" + esc(n) + "</p>"; }).join("") + "</div>" : "") +
-              "</div></details>" +
-            "<a class='boton boton-primario' href='#reservar' data-reservar-experiencia='" + e.id + "'>" +
-              esc(rellenar(E.reservar, { corto: t(e.corto) })) + "</a>" +
+            "<p class='exp-tarjeta-dato'>" + esc(t(f.cuando)) + "</p>" +
+            "<button class='boton boton-oscuro' type='button' data-exp-abrir='" + e.id + "' aria-haspopup='dialog'>" + esc(E.incluye) + "</button>" +
           "</div>" +
         "</article>";
       }).join("");
     };
+
+    /* La ventana se crea una sola vez y se rellena con la experiencia elegida. */
+    var crearFicha = function () {
+      ficha = doc.createElement("dialog");
+      ficha.className = "ficha";
+      ficha.setAttribute("aria-labelledby", "ficha-titulo");
+      ficha.innerHTML =
+        "<button class='ficha-cerrar' type='button' data-ficha-cerrar><svg class='icono' aria-hidden='true'><use href='#i-cerrar'/></svg></button>" +
+        "<div class='ficha-desplazar' data-ficha-desplazar>" +
+          "<div class='ficha-media'><img data-ficha-foto alt='' decoding='async'></div>" +
+          "<h3 class='ficha-titulo' id='ficha-titulo' data-ficha-titulo></h3>" +
+          "<div class='ficha-cuerpo'>" +
+            "<section><h4 data-ficha-incluye-titulo></h4><ul data-ficha-incluye></ul><div class='ficha-notas' data-ficha-notas></div></section>" +
+            "<section><h4 data-ficha-horario-titulo></h4><p data-ficha-horario></p></section>" +
+          "</div>" +
+        "</div>" +
+        "<div class='ficha-pie'><a class='boton boton-primario' data-ficha-reservar target='_blank' rel='noopener'></a></div>";
+      doc.body.appendChild(ficha);
+
+      ficha.addEventListener("click", function (ev) {
+        /* Un clic en la sombra de fuera o en la X cierra. */
+        if (ev.target === ficha || ev.target.closest("[data-ficha-cerrar]")) { ficha.close(); }
+      });
+      ficha.addEventListener("close", function () {
+        doc.body.style.overflow = "";
+        var origen = fichaActual && cont.querySelector("[data-exp-abrir='" + fichaActual + "']");
+        fichaActual = null;
+        if (origen) { origen.focus(); }
+      });
+    };
+
+    var llenarFicha = function (id) {
+      var e = porId(N.experiencias, id), f = FOTOS[id], E = ms("exp");
+      var q = function (nombre) { return ficha.querySelector("[data-ficha-" + nombre + "]"); };
+      var foto = q("foto");
+      foto.src = f.src;
+      foto.srcset = f.set;
+      foto.sizes = "(min-width: 960px) 920px, 100vw";
+      foto.style.objectPosition = f.focoVentana;
+      foto.alt = t(f.alt);
+      q("titulo").textContent = t(e.nombre);
+      q("incluye-titulo").textContent = E.incluye;
+      q("horario-titulo").textContent = E.horario;
+      q("incluye").innerHTML = e.incluye.map(function (i) { return "<li>" + esc(t(i)) + "</li>"; }).join("");
+      var notas = [];
+      if (e.nota) { notas.push(t(e.nota)); }
+      if (e.noIncluye) { notas.push(t(e.noIncluye)); }
+      if (e.condiciones) { notas.push(E.condiciones + ": " + t(e.condiciones)); }
+      q("notas").innerHTML = notas.map(function (n) { return "<p>" + esc(n) + "</p>"; }).join("");
+      q("horario").textContent = t(e.horario);
+      /* Reservar abre WhatsApp en el acto, con el número del servicio y la experiencia ya escrita.
+         El mensaje va en español porque lo lee el equipo. */
+      var mensaje = N.plantillaReserva.split("\n").slice(0, 2).join("\n").replace("{experiencia}", e.nombre.es);
+      var reservar = q("reservar");
+      reservar.textContent = rellenar(E.reservar, { corto: t(e.corto) });
+      reservar.href = PBC.enlaceWhatsApp(e.servicio, mensaje);
+      ficha.querySelector("[data-ficha-cerrar]").setAttribute("aria-label", t({ es: "Cerrar", en: "Close" }));
+    };
+
     cont.addEventListener("click", function (ev) {
-      var b = ev.target.closest("[data-reservar-experiencia]");
-      if (b && PBC.irAReserva) { PBC.irAReserva(b.getAttribute("data-reservar-experiencia")); }
+      var b = ev.target.closest("[data-exp-abrir]");
+      if (!b) { return; }
+      if (!ficha) { crearFicha(); }
+      fichaActual = b.getAttribute("data-exp-abrir");
+      llenarFicha(fichaActual);
+      ficha.querySelector("[data-ficha-desplazar]").scrollTop = 0;
+      doc.body.style.overflow = "hidden";
+      ficha.showModal();
+      ficha.focus();
     });
-    PBC.alCambiarIdioma.push(pintarExperiencias);
-    pintarExperiencias();
+
+    PBC.alCambiarIdioma.push(function () {
+      pintarTarjetas();
+      if (ficha && fichaActual) { llenarFicha(fichaActual); }
+    });
+    pintarTarjetas();
   }
 
   /* ---------- Texto alternativo de las fotos en inglés y lista de celebraciones ---------- */
