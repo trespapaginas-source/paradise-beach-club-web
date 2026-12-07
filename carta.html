@@ -10,8 +10,15 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
   <meta property="og:site_name" content="Paradise Beach Club">
+  <!-- Al pasar a ParadiseBeachClubCol.com, cambiar la direccion base en canonical, og:url y og:image -->
+  <link rel="canonical" href="https://trespapaginas-source.github.io/paradise-beach-club-web/carta.html">
+  <meta property="og:url" content="https://trespapaginas-source.github.io/paradise-beach-club-web/carta.html">
   <meta property="og:title" content="Carta | Paradise Beach Club">
   <meta property="og:description" content="Carta de Paradise Beach Club en Salgar, Puerto Colombia: entradas, platos fuertes, cócteles y bebidas. Precios en pesos colombianos.">
+  <meta property="og:image" content="https://trespapaginas-source.github.io/paradise-beach-club-web/assets/hero/hero-dia-1600.webp">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1428">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/logos/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
@@ -74,7 +81,7 @@
           <button type="button" class="opcion-idioma" data-idioma="en" aria-pressed="false" lang="en">EN</button>
         </div>
         <a class="btn btn-primario cabecera-reservar" href="index.html#reservar" data-i18n="nav.reservar">Reservar</a>
-        <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="menu.abrir">
+        <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-i18n-aria="menu.abrir">
           <svg class="icono icono-abrir" aria-hidden="true"><use href="#i-menu"/></svg>
           <svg class="icono icono-cerrar" aria-hidden="true"><use href="#i-cerrar"/></svg>
         </button>
@@ -152,7 +159,7 @@
   <!-- Soleil: acceso rápido a la información y las acciones del sitio -->
   <div class="soleil">
     <div class="soleil-panel" id="soleil-panel" role="dialog" aria-labelledby="soleil-titulo" hidden>
-      <button class="soleil-cerrar" type="button" data-soleil-cerrar data-i18n-aria="soleil.cerrar">
+      <button class="soleil-cerrar" type="button" data-soleil-cerrar aria-label="Cerrar Soleil" data-i18n-aria="soleil.cerrar">
         <svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg>
       </button>
       <p class="soleil-titulo" id="soleil-titulo" data-i18n="soleil.titulo">Soleil, Guía Paradise</p>
@@ -178,10 +185,10 @@
 
   <!-- Visor de fotos y videos -->
   <dialog class="luz" data-luz-dialog aria-label="Foto o video ampliado" data-i18n-aria="luz.etiqueta">
-    <button class="luz-cerrar" type="button" data-luz-cerrar data-i18n-aria="luz.cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
-    <button class="luz-flecha luz-anterior" type="button" data-luz-anterior data-i18n-aria="luz.anterior"><svg class="icono" aria-hidden="true"><use href="#i-flecha-izq"/></svg></button>
+    <button class="luz-cerrar" type="button" data-luz-cerrar aria-label="Cerrar" data-i18n-aria="luz.cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    <button class="luz-flecha luz-anterior" type="button" data-luz-anterior aria-label="Anterior" data-i18n-aria="luz.anterior"><svg class="icono" aria-hidden="true"><use href="#i-flecha-izq"/></svg></button>
     <figure class="luz-figura"><div class="luz-medio" data-luz-medio></div><figcaption class="luz-pie" data-luz-pie></figcaption></figure>
-    <button class="luz-flecha luz-siguiente" type="button" data-luz-siguiente data-i18n-aria="luz.siguiente"><svg class="icono" aria-hidden="true"><use href="#i-flecha-der"/></svg></button>
+    <button class="luz-flecha luz-siguiente" type="button" data-luz-siguiente aria-label="Siguiente" data-i18n-aria="luz.siguiente"><svg class="icono" aria-hidden="true"><use href="#i-flecha-der"/></svg></button>
   </dialog>
 
   <script src="assets/js/datos/negocio.js"></script>

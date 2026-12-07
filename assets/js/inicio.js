@@ -99,6 +99,7 @@
           "<div class='experiencia-media'><img src='" + e.imagen + "'" +
             (e.imagenSrcset ? " srcset='" + e.imagenSrcset + "' sizes='(min-width: 900px) 56vw, 100vw'" : "") +
             (e.foco ? " style='object-position:" + e.foco + "'" : "") +
+            (e.ancho ? " width='" + e.ancho + "' height='" + e.alto + "'" : "") +
             " alt='" + esc(t(e.alt)) + "' loading='lazy' decoding='async'></div>" +
           "<div class='experiencia-cuerpo'>" +
             "<h3 id='exp-" + e.id + "'>" + esc(t(e.nombre)) + "</h3>" +

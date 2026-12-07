@@ -83,6 +83,7 @@ PBC.negocio = {
       },
       imagen: "assets/fotos/foto-sofas-dia-640.webp",
       imagenSrcset: "assets/fotos/foto-sofas-dia-640.webp 640w, assets/fotos/foto-sofas-dia-1200.webp 1200w",
+      ancho: 1200, alto: 1600,
       foco: "50% 45%",
       alt: {
         es: "Sofás y sombrillas frente al mar, de día",
@@ -125,6 +126,7 @@ PBC.negocio = {
       },
       imagen: "assets/fotos/foto-1789-640.webp",
       imagenSrcset: "assets/fotos/foto-1789-640.webp 640w, assets/fotos/foto-1789-1280.webp 1280w, assets/fotos/foto-1789-1920.webp 1920w",
+      ancho: 1920, alto: 3413,
       foco: "50% 45%",
       alt: {
         es: "Sofás frente al mar al atardecer",
@@ -155,7 +157,8 @@ PBC.negocio = {
         en: "Friday and Saturday from 5:00 pm to 11:30 pm. Sundays and holidays until 10:30 pm."
       },
       imagen: "assets/carta/carta-margaritas-noche-640.webp",
-      imagenSrcset: "assets/carta/carta-margaritas-noche-640.webp 640w, assets/carta/carta-margaritas-noche-1280.webp 1280w",
+      imagenSrcset: "assets/carta/carta-margaritas-noche-640.webp 640w, assets/carta/carta-margaritas-noche-1280.webp 1072w",
+      ancho: 1072, alto: 1383,
       foco: "50% 88%",
       alt: {
         es: "Margaritas en la barra",

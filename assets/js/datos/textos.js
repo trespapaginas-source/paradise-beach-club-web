@@ -237,7 +237,8 @@ PBC.textos = {
       persona: "1 persona",
       personas: "{n} personas",
       /* Nombre corto de cada ubicación dentro del mensaje de WhatsApp. */
-      ubiMensaje: { carpa: "carpa", paragua: "paragua", sofas: "sofás VIP", kiosko: "kiosko" }
+      ubiMensaje: { carpa: "carpa", paragua: "paragua", sofas: "sofás VIP", kiosko: "kiosko" },
+      menu: { abrir: "Abrir menú", cerrar: "Cerrar menú" }
     },
     en: {
       dias: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
@@ -300,7 +301,8 @@ PBC.textos = {
       pieDerechos: "© Paradise Beach Club.",
       persona: "1 guest",
       personas: "{n} guests",
-      ubiMensaje: { carpa: "carpa", paragua: "paragua", sofas: "sofás VIP", kiosko: "kiosko" }
+      ubiMensaje: { carpa: "carpa", paragua: "paragua", sofas: "sofás VIP", kiosko: "kiosko" },
+      menu: { abrir: "Open menu", cerrar: "Close menu" }
     }
   }
 };
