@@ -1,0 +1,2 @@
+PDF.js 5.7.284 (versión legacy), de Mozilla. Licencia Apache 2.0 (ver LICENSE).
+Dibuja la carta en PDF dentro de la página. Origen: paquete npm pdfjs-dist.

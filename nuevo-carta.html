@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Carta | Paradise Beach Club</title>
-  <meta name="description" content="Carta de Paradise Beach Club en Salgar, Puerto Colombia: entradas, platos fuertes, cócteles y bebidas. Precios en pesos colombianos.">
+  <meta name="description" content="Carta de Paradise Beach Club en Salgar, Puerto Colombia: entradas, picadas, platos fuertes, cócteles y bebidas. Precios en pesos colombianos.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/logos/favicon-32.png" sizes="32x32">
@@ -93,26 +93,16 @@
 
   <main id="contenido">
     <section class="pagina-cabecera" aria-labelledby="titulo-carta">
-      <div class="contenedor pagina-cabecera-grid">
-        <div>
-          <h1 id="titulo-carta" data-i18n="carta.titulo">Carta</h1>
-          <p class="bajada" data-i18n="carta.texto">Precios en pesos colombianos (COP).</p>
-          <p class="bajada"><span data-pendiente data-i18n="carta.transcripcion">Carta transcrita del menú impreso. Lo marcado falta por confirmar.</span></p>
-          <div class="carta-herramientas">
-            <div class="campo"><label class="visually-hidden" for="buscar-carta" data-i18n="carta.buscar">Buscar en la carta</label>
-              <input class="entrada" type="search" id="buscar-carta" placeholder="Escribe un plato o una bebida" data-i18n-placeholder="carta.placeholder" autocomplete="off"></div>
-            <div class="filtros" role="group" aria-label="Categorías" data-i18n-aria="carta.categorias" data-filtros></div>
-          </div>
-        </div>
-        <figure class="pagina-foto">
-          <img src="assets/fotos/foto-menu-bar-letrero-640.webp" srcset="assets/fotos/foto-menu-bar-letrero-640.webp 640w, assets/fotos/foto-menu-bar-letrero-1280.webp 1280w" sizes="(min-width: 900px) 40vw, 100vw" alt="El letrero de Paradise sobre la barra y una botella en hielo" data-alt-en="The Paradise sign above the bar and a bottle on ice" width="1000" height="1000" decoding="async" style="object-position:50% 40%">
-        </figure>
+      <div class="contenedor">
+        <h1 id="titulo-carta" data-i18n="carta.titulo">Carta</h1>
+        <p class="bajada" data-i18n="carta.texto">Precios en pesos colombianos (COP).</p>
+        <a class="boton boton-oscuro carta-descarga" href="assets/carta/carta-paradise-beach-club.pdf" download="Carta-Paradise-Beach-Club.pdf" data-i18n="carta.descargar">Descargar la carta en PDF</a>
       </div>
     </section>
-    <section class="carta-lista-envoltura">
+    <section class="carta-visor" data-visor-carta data-pdf="assets/carta/carta-paradise-beach-club.pdf" aria-label="Carta de Paradise Beach Club" data-i18n-aria="carta.visor">
       <div class="contenedor">
-        <p class="sin-resultados" data-carta-sin hidden data-i18n="carta.sinResultados">No hay platos que coincidan con tu búsqueda.</p>
-        <div data-carta-lista></div>
+        <div class="visor-paginas" data-visor-paginas></div>
+        <p class="visor-estado" data-visor-estado role="status" data-i18n="carta.cargando">Cargando la carta…</p>
         <noscript><p data-i18n="carta.sinJs">Para ver la carta desde esta página, activa JavaScript o pregúntanos por WhatsApp.</p></noscript>
       </div>
     </section>
@@ -195,8 +185,7 @@
   <script src="assets/js/datos/textos-paginas.js"></script>
   <script src="assets/js/datos/textos-nuevo.js"></script>
   <script src="assets/js/aplicacion.js"></script>
-  <script src="assets/js/datos/carta.js"></script>
   <script src="assets/js/nuevo.js"></script>
-  <script src="assets/js/carta.js"></script>
+  <script src="assets/js/carta-pdf.js"></script>
 </body>
 </html>

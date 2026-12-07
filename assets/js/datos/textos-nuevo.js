@@ -13,6 +13,9 @@
     "nuevo.pres.texto": "Beach, food and relaxation by the sea, in Salgar. Free entry, free booking on WhatsApp and guarded parking. Day passes by day; night passes and All You Can Drink by night.",
     "nuevo.ambiente.etiqueta": "Photos and videos of Paradise Beach Club",
     "nuevo.salto": "Skip to content",
+    "carta.descargar": "Download the menu as a PDF",
+    "carta.cargando": "Loading the menu…",
+    "carta.visor": "Paradise Beach Club menu",
 
     /* Los enlaces de estos textos apuntan a las páginas del diseño nuevo. */
     "reserva.acepto": "I accept the <a href='nuevo-terminos.html'>Terms and policies</a> and authorize the processing of my data under the <a href='nuevo-politica-datos.html'>Data policy</a>.",

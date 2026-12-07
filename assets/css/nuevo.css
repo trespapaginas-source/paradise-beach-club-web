@@ -605,27 +605,18 @@ html[data-modo="noche"] .barra-movil { background: var(--tinta); color: var(--bl
   .pagina-foto { aspect-ratio: 5 / 4; }
 }
 
-.carta-herramientas { margin-top: 28px; display: grid; gap: 12px; }
-.carta-herramientas .entrada { background: var(--fondo-suave); color: var(--texto); }
-.carta-herramientas .entrada::placeholder { color: var(--texto-suave); }
-.filtros { display: flex; flex-wrap: wrap; gap: 0 18px; }
-.filtro {
-  min-height: 44px; padding: 8px 0; background: none; color: var(--texto-suave);
-  border: 0; border-radius: 0; font-weight: 500; cursor: pointer;
-}
-.filtro:hover { color: var(--texto); }
-.filtro[aria-pressed="true"] { color: var(--texto); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
-.carta-lista-envoltura { padding-bottom: var(--aire); }
-.sin-resultados { margin-top: 16px; padding: 16px; background: var(--fondo-suave); }
-.grupo-carta { margin-top: 36px; break-inside: avoid; }
-.grupo-carta h2 { font-size: 2rem; margin-bottom: 12px; }
-.lista-platos { display: grid; }
-.plato { display: flex; align-items: center; gap: 16px; padding: 12px 14px; }
-.plato:nth-child(odd) { background: var(--fondo-suave); }
-.plato-texto { flex: 1; display: flex; justify-content: space-between; gap: 16px; min-width: 0; }
-.plato-precio { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-@media (min-width: 900px) {
-  [data-carta-lista] { columns: 2; column-gap: 72px; }
+/* Carta: el PDF del cliente, página por página, dentro de la página */
+.carta-descarga { margin-top: 24px; }
+.carta-visor { padding: 8px 0 var(--aire); }
+.visor-paginas { display: grid; gap: 12px; max-width: 820px; margin: 0 auto; }
+.visor-pagina { background: var(--tinta); }
+.visor-pagina canvas { display: block; width: 100%; height: 100%; }
+.visor-estado { padding: 20px 0; text-align: center; color: var(--texto-suave); }
+.visor-estado:empty { display: none; }
+@media (max-width: 767px) {
+  .carta-visor .contenedor { width: 100%; }
+  .visor-paginas { gap: 8px; }
+  .visor-estado { padding-left: 20px; padding-right: 20px; }
 }
 
 .evento { display: grid; gap: 48px; padding-bottom: var(--aire); }
