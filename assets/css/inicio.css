@@ -66,11 +66,20 @@
 }
 .portada .estado,
 .portada .estado strong { color: var(--blanco); }
+/* Estado de la portada: sin subrayado y más chico en celular. */
+.portada a.estado { text-decoration: none; }
+@media (max-width: 767px) {
+  .portada .estado { font-size: .875rem; }
+}
 .portada h1 {
   max-width: 13em;
   margin: 16px 0 20px;
   font-size: clamp(1.5rem, 7.35vw, 2.25rem);
   line-height: 1.06;
+}
+/* Celular: título de la portada un 20 % más grande. */
+@media (max-width: 767px) {
+  .portada h1 { font-size: clamp(1.8rem, 8.82vw, 2.7rem); }
 }
 .portada-texto {
   max-width: 62ch;
