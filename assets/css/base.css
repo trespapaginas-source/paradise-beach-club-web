@@ -678,7 +678,8 @@ html.menu-abierto .navegacion { display: flex; }
 .pie-final {
   display: grid;
   gap: 8px;
-  margin-top: 36px;
+  margin-top: 56px;
+  text-align: center;
   color: var(--texto-pie-suave);
 }
 @media (min-width: 768px) {

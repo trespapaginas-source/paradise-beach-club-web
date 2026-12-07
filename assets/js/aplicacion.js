@@ -132,7 +132,7 @@
         "</tbody></table><p>" + esc(t(N.descorche.condiciones)) + "</p>";
     });
     var derechos = $$("[data-dato='pieDerechos']");
-    if (derechos.length) { derechos[0].textContent = ms("pieDerechos"); }
+    if (derechos.length) { derechos[0].textContent = ms("pieDerechos").replace("©", "© " + new Date().getFullYear()); }
   }
 
   /* ---------- Modo Día / Noche ---------- */
