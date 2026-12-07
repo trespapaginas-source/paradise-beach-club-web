@@ -27,6 +27,25 @@
         "' aria-label='" + esc(rellenar(ms("ampliar"), { pie: t(item.pie) })) + "'>" + imagen +
         "</button>";
     }).join("");
+    abrirAlLlegar(mosaico);
+  }
+
+  /* Las fotos se abren una tras otra la primera vez que el mosaico entra en pantalla.
+     Al terminar se quitan las clases, para que el foco del teclado no quede recortado. */
+  function abrirAlLlegar(caja) {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+    var fichas = caja.children;
+    for (var i = 0; i < fichas.length; i++) { fichas[i].style.setProperty("--orden", i); }
+    caja.classList.add("mosaico-espera");
+    var vigia = new IntersectionObserver(function (entradas) {
+      if (!entradas[0].isIntersecting) { return; }
+      vigia.disconnect();
+      caja.classList.add("mosaico-visto");
+      window.setTimeout(function () {
+        caja.classList.remove("mosaico-espera", "mosaico-visto");
+      }, 1500 + fichas.length * 120 + 100);
+    }, { threshold: 0.2 });
+    vigia.observe(caja);
   }
 
   /* ---------- Visor ---------- */
