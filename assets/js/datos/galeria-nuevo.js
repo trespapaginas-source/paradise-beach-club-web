@@ -14,7 +14,7 @@
     return { tipo: "video", archivo: archivo, pie: { es: es, en: en }, grande: !!grande, foco: foco || "" };
   }
   PBC.galeria = [
-    F("playa-flores", "Playa, flores y el mar desde Paradise", "Beach, flowers and the sea from Paradise", 1, "50% 58%"),
+    F("menu-playa-luces", "La playa con luces al anochecer", "The beach with lights at dusk", 1, "50% 55%"),
     F("brindis-margaritas", "Brindis de margaritas frente al mar", "A toast with margaritas by the sea", 0, "50% 50%"),
     F("menu-playa-atardecer", "Atardecer en la orilla, con una carpa frente al mar", "Sunset on the shore, with a tent facing the sea", 0, "50% 50%"),
     V("0768", "Margaritas en la barra", "Margaritas at the bar", 0, "50% 58%"),

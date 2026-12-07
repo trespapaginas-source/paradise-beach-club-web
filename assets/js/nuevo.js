@@ -68,7 +68,7 @@
     var textos = {
       dia: {
         ancha: { es: "Sofás frente al mar, letrero de Paradise, brindis de margaritas y un plato de comida", en: "Sofas by the sea, the Paradise sign, a toast with margaritas and a plate of food" },
-        angosta: { es: "Entrada de Paradise Beach Club, con el letrero de madera y el mar al fondo", en: "Entrance of Paradise Beach Club, with the wooden sign and the sea behind" }
+        angosta: { es: "La playa y el mar frente a Paradise, con un techo de palma y plantas de uva de mar", en: "The beach and the sea in front of Paradise, with a palm roof and sea grape plants" }
       },
       noche: {
         ancha: { es: "Sofás bajo las luces al anochecer, letrero del bar de Paradise, margaritas en la barra y mesas con flores", en: "Sofas under the lights at dusk, the Paradise bar sign, margaritas at the bar and tables with flowers" },
@@ -92,9 +92,10 @@
       window.clearTimeout(aviso);
       var origen = portada.getAttribute("data-video");
       var viejo = portada.querySelector("video");
-      if (viejo && !ancha.matches) { return; }
+      if (viejo && !ancha.matches && PBC.modo === "noche") { return; }
       if (viejo) { viejo.pause(); viejo.remove(); }
-      if (!origen || ancha.matches || (navigator.connection && navigator.connection.saveData)) { return; }
+      /* De día se queda la foto de la playa; el video solo acompaña a la noche. */
+      if (!origen || ancha.matches || PBC.modo !== "noche" || (navigator.connection && navigator.connection.saveData)) { return; }
       aviso = window.setTimeout(function () {
         var v = doc.createElement("video");
         v.className = "portada-video";
@@ -114,7 +115,7 @@
 
     ponerFondo();
     programarVideo();
-    PBC.alCambiarModo.push(ponerFondo);
+    PBC.alCambiarModo.push(ponerFondo, programarVideo);
     PBC.alCambiarIdioma.push(ponerFondo);
     var alCambiarAncho = function () { ponerFondo(); programarVideo(); };
     if (ancha.addEventListener) { ancha.addEventListener("change", alCambiarAncho); }
