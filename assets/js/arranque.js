@@ -87,6 +87,7 @@
   var root = document.documentElement;
   var modoGuardado = leer("pbc.modo");
   var idiomaGuardado = leer("pbc.idioma");
-  root.setAttribute("data-modo", modoGuardado === "noche" || modoGuardado === "dia" ? modoGuardado : PBC.modoAutomatico(PBC.ahora()));
+  /* Sin elección guardada, la página abre en Día y en español. La elección del visitante se recuerda al recargar. */
+  root.setAttribute("data-modo", modoGuardado === "noche" ? "noche" : "dia");
   if (idiomaGuardado === "en") { root.lang = "en"; }
 })();
