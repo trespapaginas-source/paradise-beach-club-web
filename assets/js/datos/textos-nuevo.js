@@ -18,8 +18,8 @@
     "carta.visor": "Paradise Beach Club menu",
 
     /* Los enlaces de estos textos apuntan a las páginas del diseño nuevo. */
-    "reserva.acepto": "I accept the <a href='nuevo-terminos.html'>Terms and policies</a> and authorize the processing of my data under the <a href='nuevo-politica-datos.html'>Data policy</a>.",
-    "reserva.anticipo": "A 50 % deposit, deducted from your bill. Conditions are in the <a href='nuevo-terminos.html'>Terms and policies</a>.",
-    "evento.form.acepto": "I accept the <a href='nuevo-terminos.html'>Terms and policies</a> and authorize the processing of my data under the <a href='nuevo-politica-datos.html'>Data policy</a>."
+    "reserva.acepto": "I accept the <a href='terminos.html'>Terms and policies</a> and authorize the processing of my data under the <a href='politica-datos.html'>Data policy</a>.",
+    "reserva.anticipo": "A 50 % deposit, deducted from your bill. Conditions are in the <a href='terminos.html'>Terms and policies</a>.",
+    "evento.form.acepto": "I accept the <a href='terminos.html'>Terms and policies</a> and authorize the processing of my data under the <a href='politica-datos.html'>Data policy</a>."
   });
 })();
