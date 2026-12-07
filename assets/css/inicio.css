@@ -1,0 +1,735 @@
+/* ============================================================
+   INICIO — estilos de la página principal
+   ------------------------------------------------------------
+   1. Portada          3. Sabores          6. Planea tu visita
+   2. Experiencias     4. Reserva          7. Preguntas frecuentes
+                       5. Celebraciones    8. Visor de fotos
+                        5b. Ambiente
+
+   Todo va sobre fondo blanco. El orden y el ritmo los marcan la
+   fotografía, los títulos y el espacio entre bloques; la única
+   superficie de color es el bloque verde de Celebraciones.
+
+   Se escribe primero para celular. Los cambios para tablet y
+   computador están en los bloques @media (min-width: ...).
+   ============================================================ */
+
+/* 1. PORTADA
+   Una sola imagen horizontal a todo el fondo, como la referencia de Bora Bora:
+   cabecera transparente encima, titular grande en serif blanco a la izquierda,
+   un texto corto y dos botones. Para que se lea, lleva una capa oscura uniforme
+   (las reglas no permiten degradados sobre las fotos). */
+.portada {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  overflow: hidden;
+  /* Ocupa la pantalla completa. */
+  min-height: 100vh;
+  min-height: 100svh;
+  /* Arranca debajo de la cabecera, que es transparente mientras la cubre. */
+  margin-top: calc(-1 * var(--alto-cabecera));
+  padding-top: var(--alto-cabecera);
+  background: var(--tinta);
+  color: var(--blanco);
+}
+.portada-fondo,
+.portada-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.portada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(21, 27, 25, .52);
+}
+/* En celular llega un video unos segundos después, el mismo de día y de noche; si falla, queda la foto. */
+.portada-video {
+  object-position: 50% 62%;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.portada-video.visible { opacity: 1; }
+
+.portada-contenido {
+  align-self: end;
+  padding-block: 32px 104px;
+}
+.portada .estado,
+.portada .estado strong { color: var(--blanco); }
+.portada h1 {
+  max-width: 13em;
+  margin: 16px 0 20px;
+  font-size: clamp(1.5rem, 7.35vw, 2.25rem);
+  line-height: 1.06;
+}
+.portada-texto {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.portada-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+/* El botón secundario va calado: contorno blanco sobre la foto. */
+.portada .btn-secundario {
+  color: var(--blanco);
+  border-color: var(--blanco);
+}
+.portada .btn-secundario:hover {
+  background: var(--blanco);
+  color: var(--tinta);
+}
+
+/* Celular y tablet angosta: la foto es vertical (la entrada); el texto queda
+   arriba de la barra fija de abajo. */
+@media (max-width: 899px) {
+  /* Recorte a la altura del letrero, centrado para que se lea "Paradise" completo. */
+  .portada-fondo { object-position: 58% 30%; }
+}
+/* Celular: los botones no llegan hasta el rincón del botón flotante de Soleil. */
+@media (max-width: 599px) {
+  .portada-acciones { padding-right: 64px; }
+}
+@media (min-width: 768px) {
+  .portada-contenido { padding-block: 48px 72px; }
+}
+/* Escritorio: la imagen horizontal completa y el titular grande. */
+@media (min-width: 900px) {
+  .portada-contenido { padding-block: 56px 88px; }
+  .portada h1 {
+    font-size: clamp(1.925rem, 4.27vw, 3.85rem);
+    line-height: 1.02;
+  }
+  html[data-modo="dia"] .portada-fondo { object-position: 50% 42%; }
+}
+
+/* 2. EXPERIENCIAS: bloques editoriales, uno por experiencia */
+.experiencias { margin-top: 24px; }
+.experiencia {
+  display: grid;
+  gap: 24px;
+  padding-block: 32px 40px;
+  border-top: 1px solid var(--borde);
+}
+.experiencia-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--fondo-alternativo);
+}
+.experiencia-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.experiencia-cuerpo {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+.experiencia-cuerpo h3 {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.experiencia-precio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 10px 0 12px;
+}
+.experiencia-precio strong {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.experiencia-precio span { color: var(--texto-suave); }
+.experiencia-resumen {
+  max-width: 44ch;
+  font-size: 1.125rem;
+}
+.experiencia-horario {
+  margin-top: 4px;
+  color: var(--texto-suave);
+}
+.experiencia-cuerpo .desplegable {
+  width: 100%;
+  margin-top: 16px;
+  border-block: 1px solid var(--borde);
+}
+.experiencia-incluye ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 20px;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+.experiencia-notas {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  color: var(--texto-suave);
+}
+.experiencia-cuerpo > .btn { margin-top: 24px; }
+
+@media (min-width: 900px) {
+  .experiencia {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+    padding-block: 56px;
+  }
+  /* El segundo bloque invierte el orden para romper el ritmo. */
+  .experiencia:nth-child(even) .experiencia-media { order: 2; }
+  .experiencia-media { aspect-ratio: 3 / 2; }
+  .experiencia-cuerpo { align-content: center; }
+}
+
+/* 3. SABORES: un texto y una sola foto protagonista */
+.sabores {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+.sabores-media { margin: 0; }
+.sabores-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+}
+.sabores-texto p {
+  max-width: 42ch;
+  margin: 12px 0 24px;
+}
+.destacados {
+  display: grid;
+  max-width: 44ch;
+  margin-bottom: 28px;
+  border-top: 1px solid var(--borde);
+}
+.destacados li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borde);
+}
+.destacados strong {
+  font-size: 1.125rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 900px) {
+  .sabores {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(40px, 7vw, 112px);
+  }
+  .sabores-media { order: 2; }
+}
+
+/* 4. RESERVA: formulario limpio y los avisos a la derecha */
+.reserva-grid {
+  display: grid;
+  gap: 40px;
+}
+.reserva-principal h2 { margin-bottom: 4px; }
+.subtitulo { color: var(--texto-suave); }
+.reserva fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.paso:focus { outline: none; }
+.paso legend {
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+/* Cuatro marcas: una por paso. La hecha indica dónde va la persona. */
+.progreso {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  width: 160px;
+  margin: 24px 0 8px;
+}
+.progreso span {
+  height: 3px;
+  background: var(--borde);
+}
+.progreso[data-paso="1"] span:nth-child(1),
+.progreso[data-paso="2"] span:nth-child(-n+2),
+.progreso[data-paso="3"] span:nth-child(-n+3),
+.progreso[data-paso="4"] span { background: var(--acento); }
+.paso-indicador {
+  margin-bottom: 16px;
+  font-size: 1rem;
+  color: var(--texto-suave);
+}
+.ayuda-ubicaciones { margin-top: 12px; border-top: 1px solid var(--borde); }
+.ayuda-ubicaciones img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-top: 8px;
+}
+.reserva-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.resumen {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--fondo-alternativo);
+}
+.resumen h3 { margin-bottom: 6px; }
+.resumen dl > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 6px 0;
+}
+.resumen dt { font-weight: 500; }
+.resumen dd { font-weight: 700; overflow-wrap: anywhere; }
+.resumen-cambiar {
+  padding: 4px 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.resumen-cambiar:hover { text-decoration-thickness: 2px; }
+.reserva-enviada h3 {
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.reserva-enviada p {
+  max-width: 44ch;
+  margin: 8px 0 20px;
+}
+.reserva-enviada .btn { margin-bottom: 8px; }
+.sin-js { margin-top: 16px; }
+
+.reserva-lado {
+  display: grid;
+  align-content: start;
+}
+.reserva-lado h3 {
+  margin-bottom: 16px;
+  font-family: var(--fuente-titulos);
+  font-size: 1.375rem;
+  font-weight: 400;
+}
+.reserva-lado dl > div {
+  padding-block: 12px;
+  border-top: 1px solid var(--borde);
+}
+.reserva-lado dt { font-weight: 700; }
+.reserva-lado dd { color: var(--texto-suave); }
+.reserva-lado .btn { margin-top: 24px; }
+.reserva-atencion {
+  margin-top: 12px;
+  color: var(--texto-suave);
+}
+@media (min-width: 900px) {
+  .reserva-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(40px, 6vw, 96px);
+  }
+}
+
+/* 5. CELEBRACIONES: foto y bloque verde, lado a lado, a todo el ancho */
+.celebra { display: grid; }
+.celebra-foto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 78% center;
+}
+.celebra-bloque {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: 40px 20px 48px;
+  background: var(--bloque);
+  color: var(--texto-bloque);
+}
+.celebra-bloque h2 { max-width: 14ch; }
+.celebra-bloque p {
+  max-width: 44ch;
+  margin: 16px 0 28px;
+}
+@media (min-width: 900px) {
+  .celebra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .celebra-foto {
+    position: relative;
+    min-height: 440px;
+  }
+  .celebra-foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .celebra-bloque {
+    padding: clamp(48px, 6vw, 96px) clamp(24px, 8vw, 160px);
+  }
+}
+
+/* 6. AMBIENTE: cuatro piezas en una fila, sin distintivos */
+.ambiente-cabecera {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+.ambiente-cabecera p { color: var(--texto-suave); }
+.ambiente-instagram {
+  font-weight: 500;
+  justify-self: start;
+}
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.mosaico-tile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: var(--fondo-alternativo);
+  cursor: zoom-in;
+}
+.mosaico-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* En celular las cuatro piezas pequeñas van en dos filas de dos. */
+.mosaico-tile:not(.mosaico-tile-grande) { aspect-ratio: 4 / 5; }
+.mosaico-tile-grande {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 10;
+}
+@media (min-width: 768px) {
+  .ambiente-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 32px;
+  }
+  .mosaico {
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 8px;
+  }
+  .mosaico-tile,
+  .mosaico-tile:not(.mosaico-tile-grande) { aspect-ratio: 4 / 3; }
+  /* La pieza grande ocupa las dos filas de la izquierda; las otras cuatro, dos filas de dos. */
+  .mosaico-tile-grande {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    aspect-ratio: auto;
+  }
+}
+
+/* 7. PLANEA TU VISITA: dos columnas de información, sin tarjetas */
+/* De día, la sección va sobre una fotografía de madera (de pie en celular y
+   acostada en escritorio) con una cortina negra translúcida (capa uniforme,
+   sin degradado) para que se lea el texto en blanco.
+   De noche sigue sobre el fondo verde. Los colores se cambian aquí solo para
+   esta sección, con los mismos valores del modo Noche. */
+html[data-modo="dia"] #planea-tu-visita {
+  position: relative;
+  isolation: isolate;
+  --texto: var(--blanco);
+  --texto-suave: rgba(255, 255, 255, .84);
+  --acento: var(--blanco);
+  --texto-acento: var(--tinta);
+  --borde: rgba(255, 255, 255, .28);
+  --fondo: var(--tinta);
+  --fondo-alternativo: rgba(255, 255, 255, .08);
+  --foco: var(--blanco);
+  --anillo: var(--tinta);
+  color: var(--blanco);
+}
+html[data-modo="dia"] #planea-tu-visita::before,
+html[data-modo="dia"] #planea-tu-visita::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+html[data-modo="dia"] #planea-tu-visita::before {
+  z-index: -2;
+  background: url("../texturas/textura-madera-fondo-vertical.webp") center / cover no-repeat;
+}
+/* En escritorio la misma madera va acostada: las tablas siguen el ancho de la pantalla. */
+@media (min-width: 900px) {
+  html[data-modo="dia"] #planea-tu-visita::before {
+    background-image: url("../texturas/textura-madera-fondo-horizontal.webp");
+  }
+}
+html[data-modo="dia"] #planea-tu-visita::after {
+  z-index: -1;
+  background: rgba(0, 0, 0, .72);
+}
+
+.planea {
+  display: grid;
+  gap: 0;
+  margin-top: 8px;
+}
+.planea-bloque {
+  padding-block: 24px 32px;
+  border-top: 1px solid var(--borde);
+}
+.planea-bloque > h3 { margin-bottom: 16px; }
+.estado-linea { margin-bottom: 12px; }
+/* En celular cada turno va en dos líneas; en escritorio, hora a la derecha. */
+.horas > div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--borde);
+}
+.horas > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.horas dt {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+}
+.horas dt small {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+.horas dd {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.direccion {
+  font-style: normal;
+  max-width: 46ch;
+}
+.direccion span { color: var(--texto-suave); }
+.lista-iconos {
+  display: grid;
+  gap: 10px;
+  max-width: 50ch;
+  margin: 16px 0;
+}
+.lista-iconos li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.lista-iconos .icono { margin-top: 2px; color: var(--acento); }
+.lista-puntos {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+.mapa { aspect-ratio: 16 / 10; }
+.mapa iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.aviso-playa {
+  margin-top: 8px;
+  font-weight: 700;
+}
+.descorche > div { padding: 4px 0 8px; }
+.descorche-original {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin-top: 12px;
+}
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+.tabla th,
+.tabla td {
+  padding: 8px 0;
+  text-align: left;
+  vertical-align: top;
+}
+.tabla th { font-weight: 700; }
+.tabla th:last-child,
+.tabla td:last-child {
+  padding-left: 16px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tabla tbody tr:nth-child(odd) { background: var(--fondo-alternativo); }
+.descorche p { margin-top: 12px; max-width: 52ch; }
+.cabanas { margin-top: 4px; }
+@media (min-width: 900px) {
+  .planea {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(40px, 6vw, 96px);
+  }
+  .horas > div {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 16px;
+    align-items: center;
+  }
+  .horas dd { text-align: right; }
+}
+
+/* 8. PREGUNTAS FRECUENTES: acordeones de línea, en dos columnas */
+.preguntas-columnas {
+  display: grid;
+  gap: 0;
+  margin-top: 16px;
+}
+.columna-preguntas > h3 {
+  margin: 24px 0 4px;
+  font-family: var(--fuente-titulos);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.pregunta { border-bottom: 1px solid var(--borde); }
+.columna-preguntas .pregunta:first-of-type { border-top: 1px solid var(--borde); }
+.pregunta summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+.pregunta summary::-webkit-details-marker { display: none; }
+.pregunta summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--acento);
+}
+.pregunta[open] summary::after { content: "\2212"; }
+.pregunta p {
+  max-width: 60ch;
+  padding-bottom: 16px;
+}
+@media (min-width: 900px) {
+  .preguntas-columnas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(40px, 6vw, 96px);
+  }
+}
+
+/* 9. VISOR DE FOTOS Y VIDEOS */
+.luz {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blanco);
+}
+.luz::backdrop { background: rgba(21, 27, 25, .93); }
+.luz-figura {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.luz-medio { display: grid; place-items: center; min-height: 0; }
+.luz-medio img,
+.luz-medio video {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.luz-pie {
+  min-height: 2.4em;
+  padding-top: 8px;
+  text-align: center;
+}
+.luz-cerrar,
+.luz-flecha {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--blanco);
+  color: var(--tinta);
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+.luz-cerrar { top: 12px; right: 12px; }
+.luz-anterior { left: 12px; top: 50%; transform: translateY(-50%); }
+.luz-siguiente { right: 12px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 767px) {
+  .luz-anterior,
+  .luz-siguiente {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+}

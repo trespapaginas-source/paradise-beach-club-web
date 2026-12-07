@@ -1,0 +1,164 @@
+/* PÁGINAS INTERIORES — Carta, Celebraciones y textos legales.
+   Misma base que Inicio: fondo blanco, líneas finas para separar y el
+   verde solo como acento. */
+.pagina-cabecera { padding-block: var(--separacion) 0; }
+.pagina-cabecera p {
+  max-width: 52ch;
+  margin-top: 8px;
+}
+
+/* ---------- Carta: lista de menú en dos columnas ---------- */
+.carta-herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: 24px;
+}
+.buscador { flex: 0 1 320px; }
+.buscador .campo { margin: 0; }
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.filtro {
+  min-height: 44px;
+  padding: 8px 0;
+  background: none;
+  color: var(--texto-suave);
+  border: 0;
+  border-radius: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.filtro:hover { color: var(--texto); }
+.filtro[aria-pressed="true"] {
+  color: var(--texto);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+}
+[data-carta-lista] { margin-top: 8px; }
+.grupo-carta {
+  break-inside: avoid;
+  margin-top: 32px;
+}
+.grupo-carta h2 {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+}
+.plato {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--borde);
+}
+.plato-texto {
+  flex: 1;
+  min-width: 0;
+}
+.plato-precio {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sin-resultados {
+  display: block;
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--fondo-alternativo);
+}
+@media (min-width: 900px) {
+  [data-carta-lista] {
+    columns: 2;
+    column-gap: 64px;
+  }
+}
+
+/* ---------- Celebraciones ---------- */
+.evento {
+  display: grid;
+  gap: 40px;
+  margin-top: 8px;
+}
+.evento-foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+.evento h2 {
+  margin: 32px 0 8px;
+  font-size: 1.5rem;
+}
+.evento-lista,
+.evento-pasos {
+  max-width: 48ch;
+  padding-left: 1.4rem;
+}
+.evento-lista { list-style: disc; }
+.evento-pasos { list-style: decimal; }
+.evento-lista li { padding: 4px 0; }
+.evento-pasos li { padding: 8px 0; }
+.evento-formulario h2 {
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+}
+.reserva-enviada h3 {
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.reserva-enviada p {
+  max-width: 44ch;
+  margin: 8px 0 20px;
+}
+@media (min-width: 900px) {
+  .evento {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+/* ---------- Textos legales ---------- */
+.legal { padding-block: var(--separacion); }
+.legal-volver {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+.legal-texto { margin-top: 24px; }
+.legal-texto h2 {
+  margin-top: 32px;
+  font-size: 1.5rem;
+}
+.legal-texto p,
+.legal-texto li { max-width: 72ch; }
+.legal-texto p { margin: 8px 0; }
+.legal-texto ul,
+.legal-texto ol {
+  margin: 8px 0;
+  padding-left: 1.4rem;
+}
+.legal-texto ul { list-style: disc; }
+.legal-texto ol { list-style: decimal; }
+.legal-texto li {
+  margin: 6px 0;
+  padding-left: 4px;
+}
+/* Datos que el cliente todavía debe completar. */
+.legal-pendiente {
+  padding: 0 4px;
+  background: var(--amarillo);
+  color: var(--tinta);
+}
+.legal-solo-espanol {
+  margin-top: 24px;
+  color: var(--texto-suave);
+}

@@ -1,0 +1,784 @@
+/* ============================================================
+   BASE — se carga en todas las páginas
+   ------------------------------------------------------------
+   1. Fuentes             4. Botones y enlaces    7. Soleil y barra móvil
+   2. Colores             5. Formularios          8. Pie de página
+   3. Tipografía          6. Cabecera y menú      9. Utilidades
+
+   Los colores de marca solo se cambian en :root y en
+   html[data-modo="noche"]; la única excepción es la sección «Planea tu
+   visita» de día, que va sobre una foto de madera (inicio.css). El resto los hereda.
+   ============================================================ */
+
+/* 1. FUENTES (autoalojadas en assets/fonts) */
+@font-face {
+  font-family: "Gloock";
+  src: url("../fonts/gloock-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto-variable-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 2. COLORES
+   Blanco para el fondo, negro suave para el texto, verde profundo
+   como acento y amarillo solo en las acciones principales. */
+:root {
+  --amarillo: #EFD23E;
+  --verde-profundo: #086057;
+  --tinta: #151B19;
+  --blanco: #FFFFFF;
+
+  --fondo: var(--blanco);
+  --fondo-alternativo: #F1F4F3;
+  --texto: var(--tinta);
+  --texto-suave: #5A6663;
+  --acento: var(--verde-profundo);
+  --texto-acento: var(--blanco);
+  --accion: var(--amarillo);
+  --accion-al-pasar: #E3C82B;
+  --texto-accion: var(--tinta);
+  --bloque: var(--verde-profundo);
+  --texto-bloque: var(--blanco);
+  --borde: #DDE3E1;
+  --foco: var(--tinta);
+  --anillo: var(--blanco);
+  --error: #9F1D16;
+  --pie: var(--verde-profundo);
+  --texto-pie: var(--blanco);
+  --texto-pie-suave: rgba(255, 255, 255, .82);
+}
+
+/* Modo Noche: el mismo sitio sobre el verde del logo Nightime. */
+html[data-modo="noche"] {
+  --fondo: var(--verde-profundo);
+  --fondo-alternativo: #0B6E64;
+  --texto: var(--blanco);
+  --texto-suave: rgba(255, 255, 255, .84);
+  --acento: var(--blanco);
+  --texto-acento: var(--verde-profundo);
+  --bloque: var(--tinta);
+  --borde: rgba(255, 255, 255, .28);
+  --foco: var(--blanco);
+  --anillo: var(--blanco);
+  --pie: #054A42;
+}
+
+/* 3. TIPOGRAFÍA Y BASE */
+:root {
+  --fuente-titulos: "Gloock", "Times New Roman", serif;
+  --fuente-texto: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --fs-cuerpo: 1.0625rem;
+  --fs-h1: clamp(2.5rem, 4.6vw, 4.5rem);
+  --fs-h2: clamp(1.875rem, 3.4vw, 2.75rem);
+  --separacion: clamp(3.5rem, 8vw, 6.5rem);
+  --margen: 1rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+/* Lo oculto queda ocultado aunque su clase le dé display. */
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 76px;
+  scroll-padding-bottom: 84px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (min-width: 768px) {
+  html { scroll-padding-bottom: 24px; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: var(--fs-cuerpo);
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--fondo);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 0;
+}
+/* Título de bloque: misma familia de los títulos, un escalón abajo. */
+h3.titulo-bloque {
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure { margin: 0; }
+ul,
+ol { padding: 0; list-style: none; }
+img,
+video { display: block; max-width: 100%; }
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+button,
+input,
+select,
+textarea { font: inherit; color: inherit; }
+strong,
+b { font-weight: 700; }
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--anillo);
+}
+
+/* 4. BOTONES Y ENLACES */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, color .15s ease;
+}
+.btn:active { transform: translateY(1px); }
+
+/* Acción principal: el único uso del amarillo. */
+.btn-primario { background: var(--accion); color: var(--texto-accion); }
+.btn-primario:hover { background: var(--accion-al-pasar); }
+
+/* Acción secundaria: solo contorno. */
+.btn-secundario {
+  background: transparent;
+  color: var(--texto);
+  border-color: var(--texto);
+}
+.btn-secundario:hover {
+  background: var(--texto);
+  color: var(--fondo);
+}
+
+.btn-texto {
+  background: none;
+  color: var(--texto);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  padding-inline: 12px;
+}
+.btn-texto:hover { text-decoration-thickness: 2px; }
+
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.link { color: inherit; font-weight: 500; }
+.link:hover { text-decoration-thickness: 2px; }
+
+/* 5. FORMULARIOS */
+.campo { margin-bottom: var(--margen); }
+.campo-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.campo-ayuda {
+  display: block;
+  margin-top: 4px;
+  font-size: 1rem;
+  color: var(--texto-suave);
+}
+.entrada {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  background: var(--blanco);
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  border-radius: 0;
+  font-size: 1rem;
+}
+.entrada::placeholder { color: #5B6F6B; opacity: 1; }
+.entrada[aria-invalid="true"] { border-color: var(--error); }
+select.entrada {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23151B19' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+textarea.entrada { min-height: 120px; resize: vertical; }
+.campo-error {
+  display: none;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: var(--error);
+  color: var(--blanco);
+  font-size: 1rem;
+  font-weight: 500;
+}
+.campo-error.visible { display: inline-block; }
+
+.opciones { display: grid; gap: 8px; }
+.opcion {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  min-height: 56px;
+  padding: 12px 16px;
+  background: var(--fondo-alternativo);
+  color: var(--texto);
+  font-weight: 500;
+  cursor: pointer;
+}
+.opcion input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.opcion.seleccionada,
+.opcion:has(input:checked) {
+  background: var(--acento);
+  color: var(--texto-acento);
+}
+.opcion.deshabilitada,
+.opcion:has(input:disabled) {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.opcion:has(input:focus-visible) {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--anillo);
+}
+.opcion input:focus-visible { outline: none; }
+.opcion-precio {
+  margin-left: auto;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.opcion-nota { flex-basis: 100%; font-size: 1rem; font-weight: 400; }
+
+.contador { display: inline-flex; align-items: stretch; }
+.contador button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  min-height: 52px;
+  background: var(--blanco);
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  border-radius: 0;
+  cursor: pointer;
+}
+.contador button:disabled { opacity: .45; cursor: not-allowed; }
+.contador output {
+  display: grid;
+  place-items: center;
+  min-width: 72px;
+  padding-inline: 8px;
+  background: var(--blanco);
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  border-left: 0;
+  border-right: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 1rem;
+}
+.casilla input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 2px 0 0;
+  accent-color: var(--tinta);
+}
+.casilla a { font-weight: 500; }
+
+.desplegable summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+.desplegable summary::-webkit-details-marker { display: none; }
+.desplegable summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.desplegable[open] summary::after { content: "\2212"; }
+.desplegable > div,
+.desplegable > ul { padding-block: 4px 16px; }
+
+/* 6. CABECERA Y MENÚ */
+/* Altura de la cabecera: la portada del Inicio arranca debajo de ella. */
+:root { --alto-cabecera: 61px; }
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--fondo);
+  color: var(--texto);
+  border-bottom: 1px solid var(--borde);
+}
+/* Con la página arriba del todo, la cabecera del Inicio va transparente y en
+   blanco sobre la portada. Al bajar vuelve a sólida. */
+html.sobre-portada .cabecera {
+  background: transparent;
+  border-bottom-color: transparent;
+  color: var(--blanco);
+  --foco: var(--blanco);
+  --anillo: var(--tinta);
+}
+html.sobre-portada .navegacion a,
+html.sobre-portada .boton-menu { color: var(--blanco); }
+html.sobre-portada .conmutador button { color: rgba(255, 255, 255, .8); }
+html.sobre-portada .conmutador button:hover,
+html.sobre-portada .conmutador button[aria-pressed="true"] { color: var(--blanco); }
+/* El menú abierto de celular conserva su texto oscuro y su fondo sólido. */
+html.menu-abierto .navegacion,
+html.menu-abierto .navegacion a { color: var(--texto); }
+.cabecera-fila {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+}
+.marca { display: inline-flex; flex: none; }
+/* El logo cambia con el modo sin esperar a JavaScript. */
+.marca-logo {
+  display: block;
+  width: 40px;
+  height: 40px;
+  background: url("../logos/logo-dia-circulo.svg") center / contain no-repeat;
+}
+[data-modo="noche"] .marca-logo { background-image: url("../logos/logo-nightime-circulo.svg"); }
+
+.navegacion {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  padding: 4px 20px 20px;
+  background: var(--fondo);
+  border-bottom: 1px solid var(--borde);
+}
+html.menu-abierto .navegacion { display: flex; }
+.navegacion a {
+  padding: 14px 0;
+  font-weight: 500;
+  text-decoration: none;
+}
+.navegacion a:hover { text-decoration: underline; }
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+/* Los conmutadores son texto: la única acción con fondo es "Reservar". */
+.conmutador { display: inline-flex; gap: 2px; }
+.conmutador button {
+  min-height: 40px;
+  padding: 0 8px;
+  background: none;
+  color: var(--texto-suave);
+  border: 0;
+  border-radius: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.conmutador button:hover { color: var(--texto); }
+.conmutador button[aria-pressed="true"] {
+  color: var(--texto);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+}
+
+/* En celular el idioma ocupa un solo botón: el de la otra lengua. */
+.conmutador-idioma .opcion-idioma[aria-pressed="true"] { display: none; }
+.cabecera-reservar,
+.boton-menu { display: none; }
+.boton-menu {
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  color: var(--texto);
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 899px) {
+  .boton-menu { display: grid; }
+  html.menu-abierto .icono-abrir { display: none; }
+  html:not(.menu-abierto) .icono-cerrar { display: none; }
+}
+@media (min-width: 768px) {
+  :root { --alto-cabecera: 73px; }
+  .cabecera-fila { min-height: 72px; }
+  .marca-logo { width: 44px; height: 44px; }
+  .conmutador-idioma .opcion-idioma[aria-pressed="true"] { display: inline-block; }
+  .cabecera-reservar { display: inline-flex; min-height: 44px; padding: 8px 18px; }
+}
+/* La navegación va en fila solo cuando cabe entera; antes, en el menú. */
+@media (min-width: 900px) {
+  .navegacion {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    gap: 4px;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  .navegacion a {
+    padding: 10px 12px;
+    text-decoration: none;
+  }
+  .navegacion a[aria-current="true"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .35em;
+  }
+}
+
+/* 7. SOLEIL Y BARRA MÓVIL */
+.soleil {
+  position: fixed;
+  right: 16px;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  z-index: 46;
+}
+.soleil-boton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  background: var(--acento);
+  color: var(--texto-acento);
+  border: 0;
+  border-radius: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.soleil-boton:hover { text-decoration: underline; }
+.soleil-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: min(320px, calc(100vw - 32px));
+  padding: 20px;
+  background: var(--blanco);
+  color: var(--tinta);
+  border: 1px solid #DDE3E1;
+}
+.soleil-titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+.soleil-lista a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--tinta);
+  font-weight: 500;
+  text-decoration: none;
+}
+.soleil-lista a:hover { text-decoration: underline; }
+.soleil-cerrar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  color: var(--tinta);
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.barra-movil {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 8px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--fondo);
+  border-top: 1px solid var(--borde);
+}
+.barra-movil .btn { width: 100%; min-height: 48px; padding: 10px 8px; }
+.barra-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  white-space: nowrap;
+  color: var(--texto);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.barra-boton:hover { text-decoration: underline; }
+@media (max-width: 480px) {
+  .barra-boton .icono { display: none; }
+}
+@media (max-width: 767px) {
+  body { padding-bottom: 72px; }
+  /* La última línea del pie queda por encima del botón flotante. */
+  .pie { padding-bottom: 88px; }
+  /* En celular Soleil ocupa menos sitio: solo el sol (el nombre sigue
+     disponible para los lectores de pantalla). */
+  .soleil-boton {
+    justify-content: center;
+    width: 48px;
+    padding: 0;
+  }
+  .soleil-boton > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (min-width: 768px) {
+  .barra-movil { display: none; }
+  .soleil { bottom: 24px; }
+}
+
+/* 8. PIE DE PÁGINA: verde sólido, sin adornos */
+.pie {
+  padding: 56px 0 28px;
+  background: var(--pie);
+  border-top: 1px solid var(--borde);
+  color: var(--texto-pie);
+}
+.pie h2 {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+.pie-principal { display: grid; gap: 36px; }
+.pie-logo {
+  display: block;
+  width: 136px;
+  height: 124px;
+  background: url("../logos/logo-dia-blanco.svg") center / contain no-repeat;
+}
+[data-modo="noche"] .pie-logo { background-image: url("../logos/logo-nightime-blanco.svg"); }
+.pie a { color: var(--texto-pie); }
+.pie-direccion {
+  max-width: 28ch;
+  margin-top: 16px;
+}
+.pie-lista li { margin: 6px 0; }
+.pie-lista a { display: inline-flex; align-items: center; gap: 8px; padding-block: 2px; }
+.pie-redes { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; }
+.pie-nav { display: grid; gap: 24px; }
+/* Avisos legales y línea final, separados de los enlaces. */
+.pie-avisos,
+.pie-final {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--borde);
+  color: var(--texto-pie-suave);
+}
+.pie-avisos ul { display: grid; gap: 8px; }
+.pie-final {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: 24px;
+}
+@media (min-width: 768px) {
+  .pie-principal {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+    gap: 56px;
+  }
+  .pie-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .pie-avisos ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 56px;
+  }
+}
+
+/* 9. UTILIDADES */
+.contenedor {
+  width: min(1100px, 100% - 40px);
+  margin-inline: auto;
+}
+.estrecho { max-width: 800px; }
+
+.seccion { padding-block: var(--separacion); }
+
+.icono {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icono-sm { width: 20px; height: 20px; }
+.icono-lg { width: 32px; height: 32px; }
+
+/* Textos que solo se ven en un modo. */
+.solo-noche { display: none; }
+[data-modo="noche"] .solo-noche { display: inline; }
+[data-modo="noche"] .solo-dia { display: none; }
+
+/* Estado en vivo (Abierto o Cerrado): texto, con enlace a los horarios. */
+.estado {
+  display: inline-block;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+.estado strong { color: var(--acento); }
+a.estado:hover { text-decoration-thickness: 2px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.salto {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 60;
+  padding: 12px 16px;
+  background: var(--tinta);
+  color: var(--blanco);
+  font-weight: 500;
+}
+.salto:focus { top: 12px; }
+
+/* Versión de revisión: avisos [PENDIENTE], en amarillo */
+[data-pendiente] {
+  background: var(--amarillo);
+  color: var(--tinta);
+  padding: 2px 8px;
+  font-weight: 500;
+}
+html:not(.revision) [data-pendiente] { display: none; }
+
+/* Cambio de modo: una sola transición corta, solo cuando el visitante lo pide. */
+html.cambiando-modo body,
+html.cambiando-modo .cabecera,
+html.cambiando-modo .pie,
+html.cambiando-modo .celebra-bloque {
+  transition: background-color .35s ease, color .35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
