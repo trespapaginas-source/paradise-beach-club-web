@@ -132,8 +132,7 @@
       }).join("");
       el.innerHTML = "<table class='tabla'><thead><tr><th scope='col'>" + esc(ms("descorche").producto) +
         "</th><th scope='col'>" + esc(ms("descorche").precio) + "</th></tr></thead><tbody>" + filas +
-        "</tbody></table><p>" + esc(t(N.descorche.condiciones)) + "</p>" +
-        "<img class='descorche-original' src='assets/cliente/descorche.webp' alt='Tabla de descorche original' width='807' height='1054' loading='lazy' decoding='async'>";
+        "</tbody></table><p>" + esc(t(N.descorche.condiciones)) + "</p>";
     });
     var derechos = $$("[data-dato='pieDerechos']");
     if (derechos.length) { derechos[0].textContent = ms("pieDerechos"); }

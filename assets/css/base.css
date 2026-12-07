@@ -612,8 +612,6 @@ html.menu-abierto .navegacion { display: flex; }
 }
 @media (max-width: 767px) {
   body { padding-bottom: 72px; }
-  /* La última línea del pie queda por encima del botón flotante. */
-  .pie { padding-bottom: 88px; }
   /* En celular Soleil ocupa menos sitio: solo el sol (el nombre sigue
      disponible para los lectores de pantalla). */
   .soleil-boton {
@@ -641,6 +639,11 @@ html.menu-abierto .navegacion { display: flex; }
   background: var(--pie);
   border-top: 1px solid var(--borde);
   color: var(--texto-pie);
+}
+/* Celular: la última línea queda por encima de la barra fija (72 px) y del botón
+   flotante de Soleil (unos 56 px más). Va después de .pie para que no la anule. */
+@media (max-width: 767px) {
+  .pie { padding-bottom: 144px; }
 }
 .pie h2 {
   font-family: var(--fuente-texto);

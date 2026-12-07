@@ -59,7 +59,9 @@
 .portada-video.visible { opacity: 1; }
 
 .portada-contenido {
-  align-self: end;
+  /* Centrado en el espacio bajo la cabecera, un poco por encima del centro
+     (el relleno de abajo es mayor) y fuera del alcance de la barra fija. */
+  align-self: center;
   padding-block: 32px 104px;
 }
 .portada .estado,
@@ -172,7 +174,7 @@
 }
 .experiencia-incluye ul {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px 20px;
   padding-left: 1.15rem;
   list-style: disc;
@@ -184,18 +186,25 @@
   color: var(--texto-suave);
 }
 .experiencia-cuerpo > .btn { margin-top: 24px; }
+/* Tablet: el texto ocupa todo el ancho y la lista cabe en dos columnas. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .experiencia-incluye ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (min-width: 900px) {
   .experiencia {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     column-gap: clamp(40px, 6vw, 96px);
-    align-items: center;
+    /* Arriba: al abrir "Qué incluye" la foto no baja a la mitad del texto. */
+    align-items: start;
     padding-block: 56px;
   }
-  /* El segundo bloque invierte el orden para romper el ritmo. */
+  /* El segundo bloque invierte el orden para romper el ritmo. La foto pasa a la
+     segunda columna, así que las columnas se invierten para que mida lo mismo. */
+  .experiencia:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .experiencia:nth-child(even) .experiencia-media { order: 2; }
   .experiencia-media { aspect-ratio: 3 / 2; }
-  .experiencia-cuerpo { align-content: center; }
+  .experiencia-cuerpo { align-content: start; }
 }
 
 /* 3. SABORES: un texto y una sola foto protagonista */
@@ -585,12 +594,6 @@ html[data-modo="dia"] #planea-tu-visita::after {
   font-weight: 700;
 }
 .descorche > div { padding: 4px 0 8px; }
-.descorche-original {
-  width: 100%;
-  max-width: 320px;
-  height: auto;
-  margin-top: 12px;
-}
 .tabla {
   width: 100%;
   border-collapse: collapse;
