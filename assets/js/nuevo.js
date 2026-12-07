@@ -185,7 +185,8 @@
           "<h3 class='ficha-titulo' id='ficha-titulo' data-ficha-titulo></h3>" +
           "<div class='ficha-cuerpo'>" +
             "<section><h4 data-ficha-incluye-titulo></h4><ul data-ficha-incluye></ul><div class='ficha-notas' data-ficha-notas></div></section>" +
-            "<section><h4 data-ficha-horario-titulo></h4><p data-ficha-horario></p></section>" +
+            "<section><h4 data-ficha-precio-titulo></h4><p class='ficha-precio' data-ficha-precio></p>" +
+              "<h4 class='ficha-horario-titulo' data-ficha-horario-titulo></h4><p data-ficha-horario></p></section>" +
           "</div>" +
         "</div>" +
         "<div class='ficha-pie'><a class='boton boton-primario' data-ficha-reservar target='_blank' rel='noopener'></a></div>";
@@ -215,6 +216,8 @@
       q("titulo").textContent = t(e.nombre);
       q("incluye-titulo").textContent = E.incluye;
       q("horario-titulo").textContent = E.horario;
+      q("precio-titulo").textContent = t({ es: "Precio", en: "Price" });
+      q("precio").innerHTML = "<strong>" + esc(dinero(e.precioCOP)) + "</strong> COP <span>" + e.precioUSD + " USD</span>";
       q("incluye").innerHTML = e.incluye.map(function (i) { return "<li>" + esc(t(i)) + "</li>"; }).join("");
       var notas = [];
       if (e.nota) { notas.push(t(e.nota)); }

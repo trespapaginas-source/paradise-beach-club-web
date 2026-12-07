@@ -308,6 +308,10 @@ body.interna { padding-top: var(--alto-cabecera); }
 .ficha-cuerpo { display: grid; gap: 28px; padding: 12px 28px 32px; }
 .ficha-cuerpo h4 { font: 400 1.35rem/1.2 var(--titulo); margin-bottom: 12px; }
 .ficha-cuerpo ul { display: grid; gap: 6px; font-size: 1.0625rem; line-height: 1.45; }
+.ficha-precio { color: var(--texto-suave); }
+.ficha-precio strong { font: 400 2rem/1.2 var(--titulo); color: var(--texto); margin-right: 4px; }
+.ficha-precio span::before { content: "\00b7\00a0"; }
+.ficha-horario-titulo { margin-top: 24px; }
 .ficha-notas { display: grid; gap: 8px; margin-top: 18px; color: var(--texto-suave); }
 .ficha-notas:empty { display: none; }
 .ficha-pie { flex: none; display: flex; padding: 16px 28px; background: var(--fondo-suave); }
