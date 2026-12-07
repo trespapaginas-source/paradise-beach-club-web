@@ -150,7 +150,7 @@
     $$("img[data-dia]").forEach(function (img) { img.src = img.getAttribute("data-" + modo); });
     actualizarEnlaces();
     var tema = doc.querySelector('meta[name="theme-color"]');
-    if (tema) { tema.setAttribute("content", modo === "noche" ? "#086057" : "#FFFFFF"); }
+    if (tema) { tema.setAttribute("content", modo === "noche" ? "#1C1B19" : "#FFFFFF"); }
     PBC.alCambiarModo.forEach(function (fn) { fn(modo); });
   }
 

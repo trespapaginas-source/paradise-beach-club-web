@@ -36,6 +36,8 @@
   --amarillo: #EFD23E;
   --amarillo-sobre: #E3C82B;
   --verde-profundo: #086057;
+  --carbon: #1C1B19;
+  --carbon-hondo: #131311;
   --tinta: #151B19;
   --blanco: #FFFFFF;
   --error: #9F1D16;
@@ -56,13 +58,13 @@
   --aire: 72px;
 }
 html[data-modo="noche"] {
-  --fondo: var(--verde-profundo);
-  --fondo-suave: rgba(255, 255, 255, .09);
+  --fondo: var(--carbon);
+  --fondo-suave: rgba(255, 255, 255, .07);
   --texto: var(--blanco);
   --texto-suave: rgba(255, 255, 255, .84);
   --seleccion: var(--tinta);
-  --bloque: var(--tinta);
-  --pie: var(--tinta);
+  --bloque: var(--carbon-hondo);
+  --pie: var(--carbon-hondo);
 }
 @media (min-width: 900px) { :root { --alto-cabecera: 76px; --aire: 104px; } }
 
@@ -352,6 +354,12 @@ body.interna { padding-top: var(--alto-cabecera); }
 
 /* 6. RESERVA */
 .reserva-seccion { background: var(--fondo-suave); }
+/* De noche, la reserva va sobre hojas de palma oscuras con una cortina negra uniforme
+   encima (la capa es un solo color, no un degradado), para que el formulario se lea. */
+html[data-modo="noche"] .reserva-seccion {
+  background: linear-gradient(rgba(19, 19, 17, .7), rgba(19, 19, 17, .7)),
+    url("../texturas/textura-planta-4.webp") center / cover no-repeat var(--carbon-hondo);
+}
 .reserva-grid { display: grid; gap: 32px; }
 .reserva-foto { display: none; overflow: hidden; background: var(--fondo); }
 .reserva-foto img { width: 100%; height: 100%; object-fit: cover; }
@@ -447,6 +455,11 @@ textarea.entrada { min-height: 120px; resize: vertical; }
 
 /* 7. CELEBRACIONES */
 .celebra { display: grid; background: var(--bloque); color: var(--blanco); }
+/* De noche, el bloque de texto de Celebraciones va sobre madera oscura, con cortina negra uniforme. */
+html[data-modo="noche"] .celebra-bloque {
+  background: linear-gradient(rgba(19, 19, 17, .55), rgba(19, 19, 17, .55)),
+    url("../texturas/textura-madera-oscura.webp") center / cover no-repeat var(--carbon-hondo);
+}
 .celebra-foto { aspect-ratio: 4 / 3; overflow: hidden; }
 .celebra-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 .celebra-bloque { display: grid; gap: 20px; justify-items: start; align-content: center; padding: 48px 20px 56px; }
