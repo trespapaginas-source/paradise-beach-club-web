@@ -118,13 +118,10 @@
     });
     $$("[data-redes]").forEach(function (ul) {
       ul.innerHTML = N.redes.map(function (red) {
-        return "<li><a href='" + esc(red.enlace) + "' target='_blank' rel='noopener'>" +
+        return "<li><a href='" + esc(red.enlace) + "' target='_blank' rel='noopener' aria-label='" + esc(red.nombre) + "'>" +
           "<svg class='icono icono-sm' aria-hidden='true'><use href='#i-" + red.id + "'/></svg>" +
-          "<span>" + esc(red.nombre) + "</span></a></li>";
+          "</a></li>";
       }).join("");
-    });
-    $$("[data-avisos]").forEach(function (ul) {
-      ul.innerHTML = N.avisos.map(function (aviso) { return "<li>" + esc(t(aviso)) + "</li>"; }).join("");
     });
     $$("[data-descorche]").forEach(function (el) {
       var filas = N.descorche.filas.map(function (f) {

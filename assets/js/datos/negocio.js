@@ -264,27 +264,6 @@ PBC.negocio = {
     { es: "Eventos empresariales", en: "Corporate events" }
   ],
 
-  /* Avisos del pie de página. Redactados a partir del texto legal del
-     cliente. [PENDIENTE: el abogado valida la redacción final.] */
-  avisos: [
-    {
-      es: "Rechazamos y denunciamos la explotación sexual comercial de niños, niñas y adolescentes (Ley 679 de 2001 y Ley 1336 de 2009).",
-      en: "We reject and report the commercial sexual exploitation of children and adolescents (Ley 679 de 2001 and Ley 1336 de 2009)."
-    },
-    {
-      es: "La propina es voluntaria. Sugerimos el 10 % del valor consumido, y puedes aceptarla, rechazarla o modificarla.",
-      en: "The tip is voluntary. We suggest 10 % of your bill, and you may accept, decline or change it."
-    },
-    {
-      es: "Prohibida la venta de bebidas embriagantes a menores de 18 años.",
-      en: "Selling alcoholic drinks to minors under 18 is forbidden."
-    },
-    {
-      es: "Establecimiento con sistema de videovigilancia.",
-      en: "This venue has a video surveillance system."
-    }
-  ],
-
   /* Plantilla exacta del mensaje de reserva (plantilla del cliente).
      Los campos entre {llaves} se reemplazan al enviar. */
   plantillaReserva: [

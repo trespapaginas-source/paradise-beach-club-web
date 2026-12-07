@@ -667,23 +667,19 @@ html.menu-abierto .navegacion { display: flex; }
 }
 .pie-lista li { margin: 6px 0; }
 .pie-lista a { display: inline-flex; align-items: center; gap: 8px; padding-block: 2px; }
-.pie-redes { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; }
-.pie-nav { display: grid; gap: 24px; }
-/* Avisos legales y línea final, separados de los enlaces. */
-.pie-avisos,
+.pie-redes { display: flex; gap: 4px; margin: 8px 0 0 -10px; }
+.pie-redes a { justify-content: center; min-width: 44px; min-height: 44px; padding: 0; }
+.pie-redes .icono { width: 24px; height: 24px; }
+/* Celular: Explora y Contacto en dos columnas; Legal debajo, en una fila. */
+.pie-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+.pie-nav > div:last-child { grid-column: 1 / -1; }
+.pie-nav > div:last-child .pie-lista { display: flex; flex-wrap: wrap; gap: 0 24px; }
+/* Línea final del pie. */
 .pie-final {
+  display: grid;
+  gap: 8px;
   margin-top: 36px;
-  padding-top: 24px;
-  border-top: 1px solid var(--borde);
   color: var(--texto-pie-suave);
-}
-.pie-avisos ul { display: grid; gap: 8px; }
-.pie-final {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 32px;
-  margin-top: 24px;
 }
 @media (min-width: 768px) {
   .pie-principal {
@@ -694,10 +690,8 @@ html.menu-abierto .navegacion { display: flex; }
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px;
   }
-  .pie-avisos ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 56px;
-  }
+  .pie-nav > div:last-child { grid-column: auto; }
+  .pie-nav > div:last-child .pie-lista { display: block; }
 }
 
 /* 9. UTILIDADES */

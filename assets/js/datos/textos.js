@@ -143,7 +143,7 @@ PBC.textos = {
     "pie.waDia": "Day WhatsApp",
     "pie.waNoche": "Night WhatsApp",
     "pie.horarios": "Opening hours",
-    "pie.avisos": "Notices",
+    "pie.creditos": "Website by",
 
     "soleil.etiqueta": "Soleil options",
     "soleil.cerrar": "Close Soleil",

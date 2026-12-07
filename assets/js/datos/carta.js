@@ -335,7 +335,8 @@ PBC.carta = {
       descripcion: "",
       precio: null,
       foto: "",
-      duda: "Es una promoción (3x2) impresa en página propia (página 7), sin precio; se clasificó en «Cócteles» porque aplica a margaritas y mojitos."
+      /* Promoción confirmada (01 y 02): aplica todos los días. Va en «Cócteles» porque cubre margaritas y mojitos. */
+      duda: ""
     },
     /* ---------- Licores (página 8) ---------- */
     {
